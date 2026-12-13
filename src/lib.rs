@@ -33,6 +33,7 @@ mod assertions;
 mod base64;
 mod browser;
 pub mod chrome;
+pub mod console;
 mod dusk;
 mod interactions;
 pub mod keys;
