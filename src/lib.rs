@@ -28,6 +28,9 @@
 //! When a step fails, every browser of the test takes a screenshot into
 //! `tests/browser/screenshots`, their console logs go into `tests/browser/console`, and the test
 //! panics with Dusk's message.
+//!
+//! [`DuskServiceProvider`] adds the routes that [`login_as`](Steps::login_as) uses, outside
+//! production, and the `dusk` commands.
 
 mod assertions;
 mod base64;
@@ -40,6 +43,7 @@ pub mod keys;
 mod navigation;
 pub mod os;
 mod page;
+mod provider;
 pub mod resolver;
 mod server;
 mod waits;
@@ -50,6 +54,7 @@ pub use dusk::{Dusk, DuskBuilder};
 pub use interactions::Keyboard;
 pub use keys::chord;
 pub use page::{Component, Page};
+pub use provider::DuskServiceProvider;
 pub use waits::wait_using;
 
 /// Install the TLS crypto provider reqwest needs, as Laravel for Rust does, unless one is
