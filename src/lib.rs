@@ -34,6 +34,8 @@
 
 mod base64;
 pub mod keys;
+pub mod os;
+pub mod resolver;
 pub mod webdriver;
 
 pub use keys::chord;
