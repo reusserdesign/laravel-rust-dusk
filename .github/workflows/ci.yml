@@ -31,5 +31,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          install-chromedriver: true
       - name: Test
         run: cargo test --all-features
+        env:
+          DUSK_CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
+          DUSK_CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
+          # Chrome's sandbox needs user namespaces, which Ubuntu's runners restrict...
+          DUSK_CHROME_ARGS: --no-sandbox
+          # Fail instead of skipping when Chrome or ChromeDriver is missing, so the browser
+          # tests run.
+          DUSK_REQUIRE_BROWSER: "1"
