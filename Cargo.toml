@@ -16,10 +16,10 @@ name = "dusk"
 path = "src/lib.rs"
 
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
+laravel-rust = { version = "0.4", default-features = false }
 # Authentication's user providers resolve themselves from the application's container, which only
 # `laravel-rust-http` exposes.
-laravel_http = { package = "laravel-rust-http", version = "0.3", default-features = false }
+laravel_http = { package = "laravel-rust-http", version = "0.4", default-features = false }
 flate2 = "1"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 hex = "0.4"
@@ -35,7 +35,7 @@ tower = { version = "0.5", features = ["util"] }
 url = "2"
 
 [dev-dependencies]
-laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite"] }
 serde = { version = "1", features = ["derive"] }
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
