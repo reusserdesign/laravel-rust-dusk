@@ -30,13 +30,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
       - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
       - uses: browser-actions/setup-chrome@v2
         id: chrome
         with:
           install-chromedriver: true
       - name: Test
-        run: cargo test --all-features
+        run: cargo llvm-cov --all-features --workspace --no-report
         env:
           DUSK_CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
           DUSK_CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
@@ -45,3 +50,13 @@ jobs:
           # Fail instead of skipping when Chrome or ChromeDriver is missing, so the browser
           # tests run.
           DUSK_REQUIRE_BROWSER: "1"
+      - name: Coverage
+        run: |
+          cargo llvm-cov report --summary-only | tee coverage.txt
+          {
+            echo '### Coverage'
+            echo
+            echo '```'
+            cat coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
