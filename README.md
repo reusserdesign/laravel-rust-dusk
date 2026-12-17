@@ -8,7 +8,7 @@ It speaks the [W3C WebDriver protocol](https://www.w3.org/TR/webdriver2/) to Chr
 
 ```toml
 [dependencies]
-laravel-rust-dusk = "0.3"
+laravel-rust-dusk = "0.4"
 ```
 
 The crate is `laravel-rust-dusk`, and its library is `dusk`, so code uses `dusk::...`.
